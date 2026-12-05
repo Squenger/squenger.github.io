@@ -33,6 +33,7 @@ const ICONS = {
   external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
   sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
   moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+  poster: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="11" y2="12"/><line x1="7" y1="16" x2="11" y2="16"/><rect x="13" y="12" width="4" height="4" rx="0.5"/></svg>`,
 };
 
 /**
@@ -288,7 +289,15 @@ const DATA = {
             fallbackFlow: '[Frozen VLM] + [Multi-Scale Point Transformer] → [Point-Action Expert]',
             metric: '+10% RLBench',
           },
+          poster: {
+            url: 'posters/pointact/index.html',
+            thumb: 'assets/poster/pointact-poster-thumb.webp',
+            alt: 'PointACT for 3D Robotic Manipulation — Research Poster',
+            badge: 'A1 Research Poster · HTML',
+            cta: 'Click to open full-size HTML poster →',
+          },
           links: [
+            { type: 'poster', label: 'View Poster (HTML)', url: 'posters/pointact/index.html' },
             { type: 'paper', label: 'Paper (arXiv:2605.21414)', url: 'https://arxiv.org/abs/2605.21414' },
             { type: 'github', label: 'GitHub · robot-PointAct', url: 'https://github.com/Squenger/robot-PointAct' },
           ],
@@ -546,7 +555,15 @@ const DATA = {
             fallbackFlow: '[VLM Figé] + [Point Transformer Multi-Échelles] → [Expert Point-Action]',
             metric: '+10% RLBench',
           },
+          poster: {
+            url: 'posters/pointact/index.html',
+            thumb: 'assets/poster/pointact-poster-thumb.webp',
+            alt: 'Poster de recherche PointACT — Manipulation Robotique 3D',
+            badge: 'Poster de Recherche A1 · HTML',
+            cta: 'Cliquer pour ouvrir le poster en grand (HTML) →',
+          },
           links: [
+            { type: 'poster', label: 'Voir le Poster (HTML)', url: 'posters/pointact/index.html' },
             { type: 'paper', label: 'Article (arXiv:2605.21414)', url: 'https://arxiv.org/abs/2605.21414' },
             { type: 'github', label: 'GitHub · robot-PointAct', url: 'https://github.com/Squenger/robot-PointAct' },
           ],
@@ -753,8 +770,13 @@ function renderHomePage() {
     <div class="page-view">
       <section class="hero-grid">
         <div>
-          <p class="kicker">${h.kicker}</p>
-          <h1 class="hero-h1">${h.firstName} <span>${h.lastName}</span></h1>
+          <div class="hero-identity">
+            <img src="assets/photo.png" alt="${h.firstName} ${h.lastName}" class="hero-photo" />
+            <div class="hero-identity-text">
+              <p class="kicker">${h.kicker}</p>
+              <h1 class="hero-h1">${h.firstName} <span>${h.lastName}</span></h1>
+            </div>
+          </div>
           <p class="hero-lead">${h.lead}</p>
           <div class="btn-row">
             <a href="#projects" onclick="navigateTo('projects', event)" class="btn btn-primary">${h.ctaProjects}</a>
@@ -931,6 +953,26 @@ function renderPaperPreview(preview) {
   `;
 }
 
+function renderPosterPreview(poster) {
+  if (!poster) return '';
+  return `
+    <a href="${poster.url}" class="poster-preview-stage" aria-label="${poster.alt}">
+      <div class="poster-preview-frame">
+        <img src="${poster.thumb}" alt="${poster.alt}" class="poster-preview-img" loading="lazy" />
+      </div>
+      <div class="poster-preview-bar">
+        <span class="poster-preview-badge">${ICONS.poster}<span>${poster.badge}</span></span>
+        <span class="poster-preview-cta">${poster.cta}</span>
+      </div>
+    </a>
+  `;
+}
+
+function handleProjectCardClick(event, url) {
+  if (event.target.closest('a, button')) return;
+  window.location.href = url;
+}
+
 function renderProjectsPage() {
   const p = DATA[currentLang].projects;
   const filtered = p.items.filter((i) => currentFilter === 'all' || i.category === currentFilter);
@@ -950,18 +992,27 @@ function renderProjectsPage() {
       const linksHtml = item.links
         .map((l) => {
           const isPaper = l.type === 'paper';
+          const isPoster = l.type === 'poster';
+          const icon = isPoster ? ICONS.poster : isPaper ? ICONS.paper : ICONS.github;
+          const extraClass = isPoster ? 'chip-link--poster' : isPaper ? 'chip-link--paper' : '';
+          const targetAttrs = isPoster ? '' : 'target="_blank" rel="noopener noreferrer"';
           return `
-            <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="chip-link ${isPaper ? 'chip-link--paper' : ''}">
-              ${isPaper ? ICONS.paper : ICONS.github}
+            <a href="${l.url}" ${targetAttrs} class="chip-link ${extraClass}">
+              ${icon}
               <span>${l.label}</span>
             </a>
           `;
         })
         .join('');
 
+      const hasPoster = Boolean(item.poster);
+      const cardClasses = hasPoster ? 'proj-card proj-card--featured proj-card--clickable' : 'proj-card';
+      const cardClickAttr = hasPoster ? `onclick="handleProjectCardClick(event, '${item.poster.url}')"` : '';
+      const previewHtml = hasPoster ? renderPosterPreview(item.poster) : renderPaperPreview(item.paperPreview);
+
       return `
-        <article class="proj-card">
-          ${renderPaperPreview(item.paperPreview)}
+        <article class="${cardClasses}" ${cardClickAttr}>
+          ${previewHtml}
           <div class="proj-body">
             <div>
               <div class="proj-meta">
