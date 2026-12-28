@@ -3,44 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aimine Meddeb — Computer Vision, Robotics &amp; LLMs</title>
+  <title>Aimine Meddeb — Computer Vision, 3D Robotics &amp; Optics</title>
   <meta
     name="description"
-    content="Research portfolio of Aimine Meddeb, Master 2 MVA student at ENS Paris-Saclay and engineer from Institut d'Optique (IOGS), focusing on Computer Vision, Multimodal Vision Transformers, 3D Robotics, and LLMs."
+    content="Research portfolio of Aimine Meddeb, Master 2 MVA student at ENS Paris-Saclay and engineer from Institut d'Optique (IOGS), focusing on Computer Vision, 3D Robotics, Vision-Language-Action policies, and Optics."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <header class="header">
-    <div class="header-inner">
-      <a href="#home" onclick="navigateTo('home', event)" class="brand">Aimine Meddeb</a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#home" data-route="home" onclick="navigateTo('home', event)" class="nav-link is-active">Home</a>
-        <a href="#projects" data-route="projects" onclick="navigateTo('projects', event)" class="nav-link">Projects</a>
-        <a href="#background" data-route="background" onclick="navigateTo('background', event)" class="nav-link">Background</a>
-        <a href="#cv" data-route="cv" onclick="navigateTo('cv', event)" class="nav-link">Internship &amp; CV</a>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" id="lang-en" onclick="setLanguage('en')" class="lang-btn is-active">EN</button>
-          <span class="lang-sep" aria-hidden="true">/</span>
-          <button type="button" id="lang-fr" onclick="setLanguage('fr')" class="lang-btn">FR</button>
+<body class="is-home">
+  <a href="#app-view" class="skip-link visually-hidden">Skip to content</a>
+
+  <div id="stage" class="stage">
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <header id="site-header" class="header">
+      <div class="header-inner bench-obstacle">
+        <a href="#home" data-route="home" class="brand">Aimine Meddeb</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#home" data-route="home" class="nav-link is-active">Home</a>
+          <a href="#experience" data-route="experience" class="nav-link">Experience</a>
+          <a href="#education" data-route="education" class="nav-link">Education</a>
+          <a href="#projects" data-route="projects" class="nav-link">Projects</a>
+          <a href="#cv" data-route="cv" class="nav-link">CV</a>
+        </nav>
+        <div class="header-controls">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" id="lang-en" class="lang-btn is-active">EN</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" id="lang-fr" class="lang-btn">FR</button>
+          </div>
+          <button type="button" id="anim-toggle-btn" class="anim-toggle">Pause</button>
         </div>
-      </nav>
-    </div>
-  </header>
+      </div>
+    </header>
 
-  <main id="app-view" class="main" aria-live="polite"></main>
+    <main id="app-view" class="main" aria-live="polite"></main>
 
-  <footer id="site-footer" class="footer"></footer>
+    <footer id="site-footer" class="footer"></footer>
+  </div>
 
-  <div id="toast" role="status" aria-live="polite" class="toast">Email copied</div>
+  <div id="toast" role="status" aria-live="polite" class="toast"></div>
 
+  <script src="data.js"></script>
+  <script src="portrait.js"></script>
+  <script src="optics-bench.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
