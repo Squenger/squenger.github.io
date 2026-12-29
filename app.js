@@ -535,7 +535,11 @@ function renderApp() {
   }
 
   if (currentRoute === 'home') {
+    const isPaused = Boolean(window.OpticsBench && typeof window.OpticsBench.isPaused === 'function' && window.OpticsBench.isPaused());
+    window.PortraitRenderer?.setPaused(isPaused);
     window.PortraitRenderer?.render('portrait-canvas', 'portrait-fallback', 'assets/photo.png');
+  } else {
+    window.PortraitRenderer?.setActive(false);
   }
 
   window.OpticsBench?.setActive(currentRoute === 'home');
@@ -623,6 +627,8 @@ function bindStaticControls() {
   if (animBtn && !animBtn.hasAttribute('onclick')) {
     animBtn.addEventListener('click', () => {
       window.OpticsBench?.togglePause();
+      const isPaused = Boolean(window.OpticsBench && typeof window.OpticsBench.isPaused === 'function' && window.OpticsBench.isPaused());
+      window.PortraitRenderer?.setPaused(isPaused);
       updateAnimToggleButton();
     });
   }
