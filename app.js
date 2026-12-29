@@ -138,7 +138,11 @@ function updateHeaderAndFooter() {
 function renderOrgLogo(key) {
   const logo = LOGOS[key];
   if (!logo) return '';
-  const extraClass = logo.darkBg ? ' entry-logo--dark' : '';
+  const extraClass = logo.blackBg
+    ? ' entry-logo--black'
+    : logo.darkBg
+      ? ' entry-logo--dark'
+      : '';
   return `
     <div class="entry-logo${extraClass}">
       <img src="${logo.src}" alt="${logo.alt}" class="entry-logo-img" loading="lazy" />

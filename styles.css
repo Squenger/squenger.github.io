@@ -739,6 +739,12 @@ body:not(.is-home) #anim-toggle-btn {
   padding: 6px 8px;
 }
 
+.entry-logo--black {
+  background: #0A0B0D;
+  border-color: #0A0B0D;
+  padding: 3px 5px;
+}
+
 .entry-logo-img {
   max-width: 100%;
   max-height: 100%;

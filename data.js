@@ -46,7 +46,7 @@
   };
 
   const LOGOS = {
-    ora: { src: 'assets/logos/ora.svg', alt: 'ORA Robotics' },
+    ora: { src: 'assets/logos/ora.png', alt: 'ORA Robotics', blackBg: true },
     uqtr: { src: 'assets/logos/uqtr.png', alt: 'UQTR' },
     valeo: { src: 'assets/logos/valeo.svg', alt: 'VALEO' },
     aurea: { src: 'assets/logos/aurea.svg', alt: 'Aurea Technology' },
